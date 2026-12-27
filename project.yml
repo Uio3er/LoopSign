@@ -1,0 +1,22 @@
+name: LoopSign
+options:
+  bundleIdPrefix: com.loopsign
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  LoopSign:
+    type: application
+    platform: iOS
+    sources:
+      - path: LoopSign
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        INFOPLIST_FILE: LoopSign/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.loopsign.app
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
