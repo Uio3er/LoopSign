@@ -29,6 +29,10 @@ struct ContentView: View {
     @State private var copied = false
     @State private var tick = Date()
 
+    private var isIOS27OrNewer: Bool {
+        ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27
+    }
+
     var body: some View {
         TabView {
             // 1. Установка
@@ -97,7 +101,7 @@ struct ContentView: View {
                             Spacer()
                             Label(isPaired ? "Активна" : "Не создана", systemImage: isPaired ? "checkmark.circle.fill" : "xmark.circle.fill").foregroundStyle(isPaired ? .green : .orange)
                         }
-                        if #available(iOS 27.0, *) {
+                        if isIOS27OrNewer {
                             if isWaiting {
                                 VStack(alignment: .leading, spacing: 10) {
                                     HStack {
@@ -137,7 +141,7 @@ struct ContentView: View {
                     } header: {
                         Text("Сопряжение с устройством")
                     } footer: {
-                        if #unavailable(iOS 27.0) {
+                        if !isIOS27OrNewer {
                             Text("На iOS 26 и старше сопряжение через Настройки недоступно. Сгенерируйте файл .mobiledevicepairing или .plist на компьютере (через JitterbugPair / idevicepair) и загрузите сюда.")
                         }
                     }
